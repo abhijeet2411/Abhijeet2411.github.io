@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>मराठी बारखडी - Marathi Barakhadi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+    
+    .container {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        padding: 30px;
+        text-align: center;
+        max-width: 400px;
+        width: 100%;
+        margin: 0 auto;
+    }
+    
+    .header {
+        margin-bottom: 30px;
+    }
+    
+    .title {
+        font-size: 1.8rem;
+        color: #333;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+    
+    .subtitle {
+        color: #666;
+        font-size: 1rem;
+    }
+    
+    .letter-display {
+        background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+        border-radius: 15px;
+        padding: 50px 40px;
+        margin: 30px 0;
+        box-shadow: 0 8px 25px rgba(255, 154, 158, 0.3);
+    }
+    
+    .letter {
+        font-size: 12rem;
+        font-weight: bold;
+        color: #2c3e50;
+        margin-bottom: 10px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        line-height: 1;
+    }
+    
+    .pronunciation {
+        font-size: 1.2rem;
+        color: #34495e;
+        font-style: italic;
+        margin-bottom: 5px;
+    }
+    
+    .position {
+        font-size: 0.9rem;
+        color: #7f8c8d;
+        background: rgba(255, 255, 255, 0.7);
+        padding: 5px 15px;
+        border-radius: 20px;
+        display: inline-block;
+        margin-top: 10px;
+    }
+    
+    .controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        margin-top: 30px;
+    }
+    
+    .nav-button {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        padding: 15px 25px;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: 600;
+        min-width: 100px;
+        touch-action: manipulation;
+    }
+    
+    .nav-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    }
+    
+    .nav-button:active {
+        transform: translateY(0);
+    }
+    
+    .nav-button:disabled {
+        background: #bdc3c7;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+    }
+    
+    .progress-bar {
+        background: #ecf0f1;
+        border-radius: 10px;
+        height: 8px;
+        margin: 20px 0;
+        overflow: hidden;
+    }
+    
+    .progress-fill {
+        background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        height: 100%;
+        border-radius: 10px;
+        transition: width 0.3s ease;
+    }
+    
+    .keyboard-shortcuts {
+        font-size: 0.8rem;
+        color: #95a5a6;
+        margin-top: 20px;
+        line-height: 1.4;
+    }
+    
+    @media (max-width: 480px) {
+        .container {
+            padding: 20px;
+            margin: 10px;
+        }
+        
+        .letter {
+            font-size: 9rem;
+        }
+        
+        .title {
+            font-size: 1.5rem;
+        }
+        
+        .controls {
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .nav-button {
+            width: 100%;
+            padding: 18px;
+            font-size: 1.2rem;
+        }
+    }
+    
+    @media (max-height: 600px) {
+        body {
+            padding: 10px;
+        }
+        
+        .letter-display {
+            padding: 30px 20px;
+            margin: 15px 0;
+        }
+        
+        .letter {
+            font-size: 7rem;
+        }
+    }
+</style>
+```
+
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">मराठी बारखडी</h1>
+            <p class="subtitle">Marathi Alphabet Learning</p>
+        </div>
+
+```
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+    
+    <div class="letter-display">
+        <div class="letter" id="currentLetter">अ</div>
+        <div class="position" id="position">1 of 52</div>
+    </div>
+    
+    <div class="controls">
+        <button class="nav-button" id="prevBtn" onclick="previousLetter()">
+            ← मागे
+        </button>
+        <button class="nav-button" id="nextBtn" onclick="nextLetter()">
+            पुढे →
+        </button>
+    </div>
+    
+    <div class="keyboard-shortcuts">
+        💡 Use arrow keys ← → for navigation<br>
+        Space bar for next letter
+    </div>
+</div>
+
+<script>
+    const barakhadi = [
+        {letter: 'अ', pronunciation: 'a'},
+        {letter: 'आ', pronunciation: 'aa'},
+        {letter: 'इ', pronunciation: 'i'},
+        {letter: 'ई', pronunciation: 'ii'},
+        {letter: 'उ', pronunciation: 'u'},
+        {letter: 'ऊ', pronunciation: 'uu'},
+        {letter: 'ऋ', pronunciation: 'ru'},
+        {letter: 'ए', pronunciation: 'e'},
+        {letter: 'ऐ', pronunciation: 'ai'},
+        {letter: 'ओ', pronunciation: 'o'},
+        {letter: 'औ', pronunciation: 'au'},
+        {letter: 'अं', pronunciation: 'an'},
+        {letter: 'अः', pronunciation: 'ah'},
+        {letter: 'क', pronunciation: 'ka'},
+        {letter: 'ख', pronunciation: 'kha'},
+        {letter: 'ग', pronunciation: 'ga'},
+        {letter: 'घ', pronunciation: 'gha'},
+        {letter: 'च', pronunciation: 'cha'},
+        {letter: 'छ', pronunciation: 'chha'},
+        {letter: 'ज', pronunciation: 'ja'},
+        {letter: 'झ', pronunciation: 'jha'},
+        {letter: 'ट', pronunciation: 'ta'},
+        {letter: 'ठ', pronunciation: 'tha'},
+        {letter: 'ड', pronunciation: 'da'},
+        {letter: 'ढ', pronunciation: 'dha'},
+        {letter: 'ण', pronunciation: 'na'},
+        {letter: 'त', pronunciation: 'ta'},
+        {letter: 'थ', pronunciation: 'tha'},
+        {letter: 'द', pronunciation: 'da'},
+        {letter: 'ध', pronunciation: 'dha'},
+        {letter: 'न', pronunciation: 'na'},
+        {letter: 'प', pronunciation: 'pa'},
+        {letter: 'फ', pronunciation: 'pha'},
+        {letter: 'ब', pronunciation: 'ba'},
+        {letter: 'भ', pronunciation: 'bha'},
+        {letter: 'म', pronunciation: 'ma'},
+        {letter: 'य', pronunciation: 'ya'},
+        {letter: 'र', pronunciation: 'ra'},
+        {letter: 'ल', pronunciation: 'la'},
+        {letter: 'व', pronunciation: 'va'},
+        {letter: 'श', pronunciation: 'sha'},
+        {letter: 'ष', pronunciation: 'shha'},
+        {letter: 'स', pronunciation: 'sa'},
+        {letter: 'ह', pronunciation: 'ha'},
+        {letter: 'ळ', pronunciation: 'la'},
+        {letter: 'क्ष', pronunciation: 'ksha'},
+        {letter: 'ज्ञ', pronunciation: 'gya'},
+        {letter: '०', pronunciation: '0'},
+        {letter: '१', pronunciation: '1'},
+        {letter: '२', pronunciation: '2'},
+        {letter: '३', pronunciation: '3'},
+        {letter: '४', pronunciation: '4'}
+    ];
+    
+    let currentIndex = 0;
+    
+    function updateDisplay() {
+        const currentLetter = document.getElementById('currentLetter');
+        const position = document.getElementById('position');
+        const progressFill = document.getElementById('progressFill');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        
+        // Update content
+        currentLetter.textContent = barakhadi[currentIndex].letter;
+        position.textContent = `${currentIndex + 1} of ${barakhadi.length}`;
+        
+        // Update progress bar
+        const progress = ((currentIndex + 1) / barakhadi.length) * 100;
+        progressFill.style.width = progress + '%';
+        
+        // Update button states
+        prevBtn.disabled = currentIndex === 0;
+        nextBtn.disabled = currentIndex === barakhadi.length - 1;
+        
+        // Add animation effect
+        currentLetter.style.transform = 'scale(0.8)';
+        setTimeout(() => {
+            currentLetter.style.transform = 'scale(1)';
+        }, 150);
+    }
+    
+    function nextLetter() {
+        if (currentIndex < barakhadi.length - 1) {
+            currentIndex++;
+            updateDisplay();
+        }
+    }
+    
+    function previousLetter() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            updateDisplay();
+        }
+    }
+    
+    // Keyboard navigation
+    document.addEventListener('keydown', function(event) {
+        switch(event.key) {
+            case 'ArrowRight':
+            case ' ':
+                event.preventDefault();
+                nextLetter();
+                break;
+            case 'ArrowLeft':
+                event.preventDefault();
+                previousLetter();
+                break;
+        }
+    });
+    
+    // Touch swipe support
+    let touchStartX = 0;
+    let touchEndX = 0;
+    
+    document.addEventListener('touchstart', function(event) {
+        touchStartX = event.changedTouches[0].screenX;
+    });
+    
+    document.addEventListener('touchend', function(event) {
+        touchEndX = event.changedTouches[0].screenX;
+        handleSwipe();
+    });
+    
+    function handleSwipe() {
+        const swipeThreshold = 50;
+        const diff = touchStartX - touchEndX;
+        
+        if (Math.abs(diff) > swipeThreshold) {
+            if (diff > 0) {
+                // Swipe left - next letter
+                nextLetter();
+            } else {
+                // Swipe right - previous letter
+                previousLetter();
+            }
+        }
+    }
+    
+    // Initialize display
+    updateDisplay();
+    
+    // Add smooth transitions
+    document.getElementById('currentLetter').style.transition = 'transform 0.2s ease';
+</script>
+```
+
+</body>
+</html>
